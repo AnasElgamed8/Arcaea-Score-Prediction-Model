@@ -3,6 +3,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
 
 # import seaborn as sns
 # from pandas import Series, DataFrame
@@ -39,3 +41,13 @@ plt.xticks(ticks)
 plt.grid(True)
 plt.scatter(df['Chart Constant'],df["Score"])
 plt.show()
+
+#training
+
+X = df[["Chart Constant","Note Count",]]
+y = df["Score"]
+X_train , X_test, y_train, y_test = train_test_split(X,y,test_size=0.1,random_state=0)
+model = LinearRegression()
+model.fit(X_train,y_train)
+print(f'R² (train):{model.score(X_train, y_train):.3f}')
+print(f'R² (test):{model.score(X_test, y_test):.3f}')
